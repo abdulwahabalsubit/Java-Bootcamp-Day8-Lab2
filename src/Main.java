@@ -257,9 +257,15 @@ Expected Output: Password is weak.
  8. Create a method that generates the Fibonacci sequence up to a specified number of terms.
 Hint: The Fibonacci sequence is a mathematical sequence of numbers that starts with 0 and 1,
 and each subsequent number in the sequence is the sum of the two preceding ones.
+Example:
+Enter the number of Fibonacci terms to generate: 10
+Expected Output:
+Fibonacci sequence with 10 terms:
+0 1 1 2 3 5 8 13 21 34
      */
-    System.out.print("enter the limit of Fibonacci");
+    System.out.print("Enter the number of Fibonacci terms to generate:");
     int limit = input.nextInt();
+    System.out.println("Fibonacci sequence with "+limit+" terms:");
     printFibonacci(limit);
 }
 
