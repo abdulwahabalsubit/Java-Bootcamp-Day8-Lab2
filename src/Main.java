@@ -40,15 +40,20 @@ Sample Output:
 */
     System.out.println("How many occurrence number ");
     int[] occurrenceNumber = {1, 1, 1, 3, 3, 5};
-    int occuCount = 0;
-    System.out.print("enter number to find how many occurrence: ");
-    int occuNumber = input.nextInt();
-    for (int i = 0; i < occurrenceNumber.length; i++) {
-        if (occuNumber == occurrenceNumber[i]) {
-            occuCount++;
+    int occuCount;
+    int occuNumber;
+    for (int j = 0; j < 3; j++) {
+        System.out.print("enter number to find how many occurrence: ");
+        occuNumber = input.nextInt();
+        occuCount = 0;
+        for (int i = 0; i < occurrenceNumber.length; i++) {
+            if (occuNumber == occurrenceNumber[i]) {
+                occuCount++;
+            }
         }
+        System.out.println(occuNumber + " occurs " + occuCount + " times");
     }
-    System.out.print(occuNumber + " occurs " + occuCount + " times");
+
 
     System.out.println();
     System.out.println("======================================");
@@ -100,14 +105,14 @@ Reversed Array:  1 2 3 4 5
 
     System.out.println("Reverse an array");
     int unreverseArray[] = {5, 4, 3, 2, 1};
-    int reverseArray[] = new int[unreverseArray.length];
-
-    for (int i = unreverseArray.length - 1; i >= 0; i--) {
-        reverseArray[i] = unreverseArray[i];
-
+    for (int i = 0; i < unreverseArray.length / 2; i++) {
+        int temp = unreverseArray[i];
+        unreverseArray[i] = unreverseArray[unreverseArray.length - 1 - i];
+        unreverseArray[unreverseArray.length - 1 - i] = temp;
     }
-    for (int i = 0; i < reverseArray.length; i++) {
-        System.out.print(reverseArray[i] + " ");
+
+    for (int i = 0; i < unreverseArray.length; i++) {
+        System.out.print(unreverseArray[i] + " ");
     }
 
     System.out.println();
@@ -124,8 +129,8 @@ Reversed Array:  1 2 3 4 5
  */
 
     int selection;
-    ArrayList<String> elements = new ArrayList<>();
-    ArrayList<String> orderedNums = new ArrayList<>();
+
+    ArrayList<Integer> elements = new ArrayList<>();
 
     do {
         System.out.println("=====Select from our menu=====\n1. Accept elements of an array\n" +
@@ -142,12 +147,12 @@ Reversed Array:  1 2 3 4 5
             case 1:
                 input.nextLine();
                 System.out.print("Enter your element in the list: ");
-                elements.add(input.nextLine());
+                elements.add(input.nextInt());
                 break;
             case 2:
                 if (!elements.isEmpty()) {
                     System.out.println("Display elements of an array");
-                    for (String element : elements)
+                    for (Integer element : elements)
                         System.out.print(element + " ");
                 } else
                     System.err.println("Your list is empty!!");
@@ -156,9 +161,9 @@ Reversed Array:  1 2 3 4 5
             case 3:
                 input.nextLine();
                 System.out.print("enter your text: ");
-                String searchElement = input.nextLine();
-                for (String element : elements) {
-                    if (element.equalsIgnoreCase(searchElement)) {
+                Integer searchElement = input.nextInt();
+                for (Integer element : elements) {
+                    if (element == searchElement) {
                         System.out.println();
                         System.out.println("#######");
                         System.out.println("the string is exist: " + searchElement);
@@ -175,7 +180,16 @@ Reversed Array:  1 2 3 4 5
                 }
                 break;
             case 4:
-                elements.sort(null);
+                int arrLenght = elements.size();
+                for (int i = 0; i < arrLenght - 1; i++) {
+                    for (int j = 0; j < arrLenght - i - 1; j++) {
+                        if (elements.get(j) > elements.get(j + 1)) {
+                            int temp = elements.get(j);
+                            elements.set(j, elements.get(j + 1));
+                            elements.set(j + 1, temp);
+                        }
+                    }
+                }
                 break;
             case 5:
                 System.out.println("thanks for your time bye :)");
@@ -265,7 +279,7 @@ Fibonacci sequence with 10 terms:
      */
     System.out.print("Enter the number of Fibonacci terms to generate:");
     int limit = input.nextInt();
-    System.out.println("Fibonacci sequence with "+limit+" terms:");
+    System.out.println("Fibonacci sequence with " + limit + " terms:");
     printFibonacci(limit);
 }
 
@@ -273,7 +287,7 @@ public ArrayList<Integer> generateNumber(int start, int bound, int count) {
     ArrayList<Integer> randomNumber = new ArrayList<>();
     Random random = new Random();
     for (int i = 0; i <= count; i++) {
-        randomNumber.add(random.nextInt(start, bound));
+        randomNumber.add(random.nextInt(start, bound + 1));
     }
     return randomNumber;
 }
